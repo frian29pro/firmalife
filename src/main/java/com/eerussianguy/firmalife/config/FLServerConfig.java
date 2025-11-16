@@ -29,6 +29,8 @@ public class FLServerConfig
     public final IntValue wineGlassCapacity;
     public final DoubleValue cellarLevel2Temperature;
     public final DoubleValue cellarLevel3Temperature;
+    public final DoubleValue icedCellar1IceProportion;
+    public final DoubleValue icedCellar2IceProportion;
     public final DoubleValue greenhouseGrowthDays;
     public final DoubleValue greenhouseWaterDays;
     public final DoubleValue greenhouseNutrientDays;
@@ -62,6 +64,8 @@ public class FLServerConfig
         wineGlassCapacity = builder.apply("wineGlassCapacity").comment("The capacity in mB of the wine glass. Default 250").defineInRange("hollowShellCapacity", 250, 1, Integer.MAX_VALUE);
         cellarLevel2Temperature = builder.apply("cellarLevel2Temperature").comment("The average temperature below which stronger decay modifiers apply to cellar blocks.").defineInRange("cellarLevel2Temperature", 0d, -Double.MAX_VALUE, Double.MAX_VALUE);
         cellarLevel3Temperature = builder.apply("cellarLevel3Temperature").comment("The average temperature below which even stronger decay modifiers apply to cellar blocks.").defineInRange("cellarLevel3Temperature", -12d, -Double.MAX_VALUE, Double.MAX_VALUE);
+        icedCellar1IceProportion = builder.apply("icedCellar1IceProportion").comment("The proportion of ice blocks in cellar to apply stronger decay modifiers.").defineInRange("icedCellar1IceProportion", 0.1, -Double.MAX_VALUE, Double.MAX_VALUE);
+        icedCellar2IceProportion = builder.apply("icedCellar2IceProportion").comment("The proportion of ice blocks in cellar to apply even stronger decay modifiers.").defineInRange("icedCellar2IceProportion", 0.2, -Double.MAX_VALUE, Double.MAX_VALUE);
         greenhouseGrowthDays = builder.apply("greenhouseGrowthDays").comment("The average amount of days for a crop in a greenhouse to grow. For normal crops, this is 24 days.").defineInRange("greenhouseGrowthDays", 20d, Double.MIN_VALUE, Double.MAX_VALUE);
         greenhouseWaterDays = builder.apply("greenhouseWaterDays").comment("The average amount of days for a crop in a greenhouse to consume all its water.").defineInRange("greenhouseWaterDays", 12d, 0, Double.MAX_VALUE);
         greenhouseNutrientDays = builder.apply("greenhouseNutrientDays").comment("The average amount of days for a crop to consume all of a nutrient. You should probably not configure this value unless you know what it does in the code. For regular crops this value is 12.").defineInRange("greenhouseNutrientDays", 8d, 0, Double.MAX_VALUE);

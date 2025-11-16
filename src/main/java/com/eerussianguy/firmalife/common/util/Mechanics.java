@@ -5,13 +5,16 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import com.eerussianguy.firmalife.common.blockentities.ClimateStationBlockEntity;
+import com.eerussianguy.firmalife.common.blockentities.ClimateType;
 import com.eerussianguy.firmalife.config.FLConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
@@ -80,10 +83,47 @@ public final class Mechanics
         return filled;
     }
 
+    public static final class CellarData {
+        private final ClimateType cellarType;
+        private final Set<BlockPos> positions;
+
+        public CellarData(
+                Set<BlockPos> positions,
+                Level level
+        ) {
+            this.positions = positions;
+            var iceCount = positions.stream()
+                    .map(level::getBlockState)
+                    .map(BlockBehaviour.BlockStateBase::getBlock)
+                    .filter(t -> t instanceof IceBlock)
+                    .count();
+            if (iceCount % positions.size() > FLConfig.SERVER.icedCellar1IceProportion.get()) {
+                this.cellarType = ClimateType.ICED_CELLAR_1;
+            } else if (iceCount % positions.size() > FLConfig.SERVER.icedCellar2IceProportion.get()) {
+                this.cellarType = ClimateType.ICED_CELLAR_2;
+            }else {
+                this.cellarType = ClimateType.CELLAR;
+            }
+        }
+
+        public ClimateType getCellarType() {
+            return cellarType;
+        }
+
+        public Set<BlockPos> getPositions() {
+            return positions;
+        }
+
+    }
+
     @Nullable
-    public static Set<BlockPos> getCellar(Level level, BlockPos pos, BlockState state)
+    public static CellarData getCellar(Level level, BlockPos pos, BlockState state)
     {
-        return getCellar(level, pos, state, -1);
+        var positions = getCellar(level, pos, state, -1);
+        if (positions == null){
+            return null;
+        }
+        return new CellarData(positions, level);
     }
 
     @Nullable

@@ -59,16 +59,16 @@ public class ClimateStationBlock extends DeviceBlock implements HoeOverlayBlock
         }
         else
         {
-            Set<BlockPos> cellarPositions = Mechanics.getCellar(level, pos, state);
-            if (cellarPositions != null)
+            Mechanics.CellarData cellarData = Mechanics.getCellar(level, pos, state);
+            if (cellarData != null)
             {
                 level.getBlockEntity(pos, FLBlockEntities.CLIMATE_STATION.get()).ifPresent(station -> {
-                    station.setPositions(cellarPositions);
+                    station.setPositions(cellarData.getPositions());
                     station.updateValidity(true, 0);
-                    station.setType(ClimateType.CELLAR);
+                    station.setType(cellarData.getCellarType());
                 });
                 updateState(level, pos, state, true);
-                return Either.right(cellarPositions);
+                return Either.right(cellarData.getPositions());
             }
             else
             {

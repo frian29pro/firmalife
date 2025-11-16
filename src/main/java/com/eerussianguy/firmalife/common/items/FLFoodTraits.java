@@ -29,6 +29,8 @@ public class FLFoodTraits
         SHELVED(0.4f),
         SHELVED_2(0.35f),
         SHELVED_3(0.25f),
+        SHELVED_IN_ICED_CELLAR_1(0.30f),
+        SHELVED_IN_ICED_CELLAR_2(0.25f),
         HUNG(0.35f),
         HUNG_2(0.3f),
         HUNG_3(0.25f),
@@ -77,6 +79,8 @@ public class FLFoodTraits
     public static final FoodTrait SHELVED = register(Default.SHELVED);
     public static final FoodTrait SHELVED_2 = register(Default.SHELVED_2);
     public static final FoodTrait SHELVED_3 = register(Default.SHELVED_3);
+    public static final FoodTrait SHELVED_IN_ICED_CELLAR_1 = register(Default.SHELVED_IN_ICED_CELLAR_1);
+    public static final FoodTrait SHELVED_IN_ICED_CELLAR_2 = register(Default.SHELVED_IN_ICED_CELLAR_2);
     public static final FoodTrait HUNG = register(Default.HUNG);
     public static final FoodTrait HUNG_2 = register(Default.HUNG_2);
     public static final FoodTrait HUNG_3 = register(Default.HUNG_3);

@@ -24,8 +24,10 @@ import net.dries007.tfc.util.climate.Climate;
 
 public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler> implements ClimateReceiver
 {
-    private static final FoodTrait[] POSSIBLE = {FLFoodTraits.SHELVED, FLFoodTraits.SHELVED_2, FLFoodTraits.SHELVED_3};
+    private static final FoodTrait[] POSSIBLE = {FLFoodTraits.SHELVED, FLFoodTraits.SHELVED_2, FLFoodTraits.SHELVED_3,
+            FLFoodTraits.SHELVED_IN_ICED_CELLAR_1, FLFoodTraits.SHELVED_IN_ICED_CELLAR_2};
 
+    private ClimateType shelfClimateType = ClimateType.CELLAR;
     private boolean climateValid = false;
 
     public FoodShelfBlockEntity(BlockPos pos, BlockState state)
@@ -58,6 +60,7 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     {
         super.loadAdditional(nbt);
         climateValid = nbt.getBoolean("climateValid");
+        shelfClimateType = ClimateType.byId(nbt.getInt("shelfClimateType"));
     }
 
     @Override
@@ -65,6 +68,7 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     {
         super.saveAdditional(nbt);
         nbt.putBoolean("climateValid", climateValid);
+        nbt.putInt("shelfClimateType", shelfClimateType.ordinal());
     }
 
     public boolean isClimateValid()
@@ -103,6 +107,12 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
         if (level != null)
         {
             final float temp = Climate.getAverageTemperature(level, getBlockPos());
+            if (shelfClimateType == ClimateType.ICED_CELLAR_1){
+                return FLFoodTraits.SHELVED_IN_ICED_CELLAR_1;
+            }
+            if (shelfClimateType == ClimateType.ICED_CELLAR_2){
+                return  FLFoodTraits.SHELVED_IN_ICED_CELLAR_2;
+            }
             if (temp < FLConfig.SERVER.cellarLevel3Temperature.get())
             {
                 return FLFoodTraits.SHELVED_3;
@@ -168,9 +178,10 @@ public class FoodShelfBlockEntity extends InventoryBlockEntity<ItemStackHandler>
     @Override
     public void setValid(Level level, BlockPos pos, boolean valid, int tier, ClimateType climate)
     {
-        if (climate == ClimateType.CELLAR)
+        if (climate == ClimateType.CELLAR || climate == ClimateType.ICED_CELLAR_1 || climate == ClimateType.ICED_CELLAR_2)
         {
             climateValid = valid;
+            shelfClimateType = climate;
             updatePreservation(valid);
         }
         markForSync();

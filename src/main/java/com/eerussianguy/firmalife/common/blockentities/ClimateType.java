@@ -4,6 +4,8 @@ public enum ClimateType
 {
     GREENHOUSE,
     CELLAR,
+    ICED_CELLAR_1,
+    ICED_CELLAR_2
     ;
 
     public static final ClimateType[] VALUES = values();
